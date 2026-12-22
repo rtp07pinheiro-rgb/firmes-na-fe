@@ -268,7 +268,7 @@ class Doc{
 }
 const doc=k=>docs[k]??=new Doc(k);
 const status=()=>{const s=$('#sv');if(!s)return;const p=Object.values(docs).some(d=>Object.keys(d.pend).length);s.textContent=!db?(ready?'Salvo neste aparelho':'Conectando…'):p?'Salvando…':fbUser?'Salvo na sua conta':'Salvo'};
-(async()=>{await carregaLocal().catch(()=>{});if(SOLO&&!cfg.m.ini)cfg.set('ini',Date.now());try{let u=null;const fb=await iniciaFB();if(fb){db=fb.db;uid=fb.uid}else{const[d,uu]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);u=uu;uid=await u?.id();if(d&&uid)db=d}if(fb)setTimeout(()=>route(true));dono=!!(await u?.isOwner?.().catch?.(()=>false));defPasta();if(/^#(drive|config)/.test(location.hash))setTimeout(()=>route(true));setTimeout(()=>{const c=cfg.m;if(c.bkAuto=='1'&&PASTA&&db&&(!c.bk||Date.now()-c.bk>7*864e5))backup(true)},5000)}catch{}ready=true;
+(async()=>{await carregaLocal().catch(()=>{});if(SOLO&&!cfg.m.ini)cfg.set('ini',Date.now());try{let u=null;const fb=await iniciaFB();if(fb){db=fb.db;uid=fb.uid}else{const[d,uu]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);u=uu;uid=await u?.id();if(d&&uid)db=d}if(fb||FBOK())setTimeout(()=>route(true),50);dono=!!(await u?.isOwner?.().catch?.(()=>false));defPasta();if(/^#(drive|config)/.test(location.hash))setTimeout(()=>route(true));setTimeout(()=>{const c=cfg.m;if(c.bkAuto=='1'&&PASTA&&db&&(!c.bk||Date.now()-c.bk>7*864e5))backup(true)},5000)}catch{}ready=true;
  if(db){for(const d of Object.values(docs))d.connect();for(const k of lsKeys())if(k.startsWith('fnf.p.'))doc(k.slice(6));}status()})();
 const lidos=doc('lidos'),notas=doc('notas'),est=doc('estudos'),ora=doc('oracoes'),agd=doc('agenda'),sen=doc('senib'),sem=doc('semana');
 // ---------- plano de 365 dias ----------
